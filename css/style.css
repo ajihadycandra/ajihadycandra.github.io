@@ -1507,7 +1507,6 @@ main {
   outline: 2px solid var(--blue-600);
   outline-offset: 3px;
 }
-}
 
 .case-table-scroll {
   margin-top: 1.5rem;
@@ -2135,4 +2134,369 @@ main {
   .headline-item {
     white-space: normal;
   }
+}
+
+@media (max-width: 768px) {
+  .nextcluster-page .case-hero-grid,
+  .nextcluster-page .case-research-grid,
+  .nextcluster-page .case-detail-grid,
+  .nextcluster-page .case-process-grid,
+  .nextcluster-page .case-solution-grid,
+  .nextcluster-page .case-gallery-grid,
+  .nextcluster-page .case-gallery-grid-nextcluster,
+  .nextcluster-page .case-process-grid-sequence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nextcluster-page .case-table-scroll {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nextcluster-page .case-gallery-image-wrap {
+    min-height: 0;
+  }
+
+  .nextcluster-page .case-section {
+    padding: 3.75rem 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .nextcluster-page .container {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .nextcluster-page .case-hero.section {
+    padding: 3.25rem 0;
+  }
+
+  .nextcluster-page .case-section {
+    padding: 3.25rem 0;
+  }
+
+  .nextcluster-page .case-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .nextcluster-page .case-title {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .nextcluster-page .case-section-title {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .nextcluster-page .case-detail,
+  .nextcluster-page .case-process-step,
+  .nextcluster-page .case-solution {
+    padding: 1rem;
+  }
+
+  .nextcluster-page .case-gallery-groups {
+    gap: 2rem;
+  }
+
+  .nextcluster-page .case-prototype-note {
+    padding: 1rem;
+  }
+
+  .nextcluster-page .case-project-navigation-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 375px) {
+  .nextcluster-page .case-section {
+    padding: 3rem 0;
+  }
+
+  .nextcluster-page .case-detail-grid,
+  .nextcluster-page .case-process-grid,
+  .nextcluster-page .case-gallery-grid {
+    gap: 0.875rem;
+  }
+}
+
+.nextcluster-page .case-section-inner {
+  max-width: 1120px;
+}
+
+.nextcluster-page .case-table-note {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .nextapi-page .case-hero-grid,
+  .nextapi-page .case-research-grid,
+  .nextapi-page .case-detail-grid,
+  .nextapi-page .case-process-grid,
+  .nextapi-page .case-solution-grid,
+  .nextapi-page .case-gallery-grid,
+  .nextapi-page .case-process-grid-sequence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nextapi-page .case-table-scroll {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nextapi-page .case-gallery-image-wrap {
+    min-height: 0;
+  }
+
+  .nextapi-page .case-section {
+    padding: 3.75rem 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .nextapi-page .container {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .nextapi-page .case-hero.section {
+    padding: 3.25rem 0;
+  }
+
+  .nextapi-page .case-section {
+    padding: 3.25rem 0;
+  }
+
+  .nextapi-page .case-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .nextapi-page .case-title {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .nextapi-page .case-section-title {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .nextapi-page .case-detail,
+  .nextapi-page .case-process-step,
+  .nextapi-page .case-solution {
+    padding: 1rem;
+  }
+
+  .nextapi-page .case-gallery-groups {
+    gap: 2rem;
+  }
+
+  .nextapi-page .case-prototype-note {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .nextapi-page .case-section {
+    padding: 3rem 0;
+  }
+
+  .nextapi-page .case-detail-grid,
+  .nextapi-page .case-process-grid,
+  .nextapi-page .case-gallery-grid {
+    gap: 0.875rem;
+  }
+}
+
+.nextapi-page .case-section-inner {
+  max-width: 1120px;
+}
+
+.nextapi-page .case-table-note {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .bank-jago-page .case-hero-grid,
+  .bank-jago-page .case-research-grid,
+  .bank-jago-page .case-detail-grid,
+  .bank-jago-page .case-process-grid,
+  .bank-jago-page .case-solution-grid,
+  .bank-jago-page .case-gallery-grid,
+  .bank-jago-page .case-process-grid-sequence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bank-jago-page .case-table-scroll {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bank-jago-page .case-gallery-image-wrap {
+    min-height: 0;
+  }
+
+  .bank-jago-page .case-section {
+    padding: 3.75rem 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .bank-jago-page .container {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .bank-jago-page .case-hero.section {
+    padding: 3.25rem 0;
+  }
+
+  .bank-jago-page .case-section {
+    padding: 3.25rem 0;
+  }
+
+  .bank-jago-page .case-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .bank-jago-page .case-title {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .bank-jago-page .case-section-title {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .bank-jago-page .case-detail,
+  .bank-jago-page .case-process-step,
+  .bank-jago-page .case-solution {
+    padding: 1rem;
+  }
+
+  .bank-jago-page .case-gallery-groups {
+    gap: 2rem;
+  }
+
+  .bank-jago-page .case-prototype-note {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .bank-jago-page .case-section {
+    padding: 3rem 0;
+  }
+
+  .bank-jago-page .case-detail-grid,
+  .bank-jago-page .case-process-grid,
+  .bank-jago-page .case-gallery-grid {
+    gap: 0.875rem;
+  }
+}
+
+.bank-jago-page .case-section-inner {
+  max-width: 1120px;
+}
+
+.bank-jago-page .case-table-note {
+  font-size: 0.875rem;
+}
+
+.bank-jago-page .case-content-spaced {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .krealogi-page .case-hero-grid,
+  .krealogi-page .case-research-grid,
+  .krealogi-page .case-detail-grid,
+  .krealogi-page .case-process-grid,
+  .krealogi-page .case-process-grid-five,
+  .krealogi-page .case-solution-grid,
+  .krealogi-page .case-gallery-grid,
+  .krealogi-page .case-gallery-grid-krealogi,
+  .krealogi-page .case-process-grid-sequence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .krealogi-page .case-gallery-image-wrap {
+    min-height: 0;
+  }
+
+  .krealogi-page .case-section {
+    padding: 3.75rem 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .krealogi-page .container {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .krealogi-page .case-hero.section {
+    padding: 3.25rem 0;
+  }
+
+  .krealogi-page .case-section {
+    padding: 3.25rem 0;
+  }
+
+  .krealogi-page .case-section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .krealogi-page .case-title {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .krealogi-page .case-section-title {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .krealogi-page .case-detail,
+  .krealogi-page .case-process-step,
+  .krealogi-page .case-solution {
+    padding: 1rem;
+  }
+
+  .krealogi-page .case-gallery-groups {
+    gap: 2rem;
+  }
+
+  .krealogi-page .case-prototype-note {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .krealogi-page .case-section {
+    padding: 3rem 0;
+  }
+
+  .krealogi-page .case-detail-grid,
+  .krealogi-page .case-process-grid,
+  .krealogi-page .case-gallery-grid {
+    gap: 0.875rem;
+  }
+}
+
+.krealogi-page .case-section-inner {
+  max-width: 1120px;
+}
+
+.krealogi-page .case-table-note {
+  font-size: 0.875rem;
+}
+
+.krealogi-page .krealogi-content-spaced {
+  margin-top: 1.25rem;
 }

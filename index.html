@@ -1,430 +1,498 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Aji Hady Candra — Administrative Operations, Information Systems, and UI/UX Design Portfolio."
+  />
+  <title>Aji Hady Candra — Portfolio</title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
-    <!-- Bootstrap Icon -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main Navigation">
+      <a href="#hero" class="nav-brand" data-nav-target="hero">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Aji Hady Candra</span>
+      </a>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,300;0,400;0,700;1,700&display=swap" rel="stylesheet" />
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
 
-    <!-- AOS -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
-    <!-- My CSS -->
-    <link rel="stylesheet" href="style/style.css" />
-
-    <title>Aji Hady Candra</title>
-  </head>
-  <body id="home">
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg shadow-sm fixed-top" style="background-color: var(--bs-body-bg)">
-      <div class="container">
-        <a class="navbar-brand" href="#"> <img src="img/lg.png" alt="" width="30" height="30" class="rounded-circle" /></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#home">Beranda</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">Tentang Saya</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Kontak</a>
-            </li>
-            <li class="nav-item dropdown">
-              <button class="btn nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-sun-fill theme-icon-active" data-theme-icon-active="bi-sun-fill"></i>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                  <button class="dropdown-item d-flex align-items-center" type="button" data-bs-theme-value="light">
-                    <i class="bi bi-sun-fill me-2 opacity-50" data-theme-icon="bi-sun-fill"> Light</i>
-                  </button>
-                </li>
-                <li>
-                  <button class="dropdown-item d-flex align-items-center" type="button" data-bs-theme-value="dark">
-                    <i class="bi bi-moon-fill me-2 opacity-50" data-theme-icon="bi-moon-fill"> Dark</i>
-                  </button>
-                </li>
-                <li>
-                  <button class="dropdown-item d-flex align-items-center" type="button" data-bs-theme-value="auto">
-                    <i class="bi bi-circle-half me-2 opacity-50" data-theme-icon="bi-circle-half"> Auto</i>
-                  </button>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li>
+            <a href="#hero" class="nav-link is-active" data-nav-target="hero">Home</a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link" data-nav-target="about" data-section-link="About">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="#experience" class="nav-link" data-nav-target="experience">Experience</a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-link" data-nav-target="skills">Skills</a>
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-nav-target="projects" data-section-link="Projects">
+              Projects
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="nav-link">
+              Contact
+            </a>
+          </li>
+        </ul>
       </div>
     </nav>
-    <!-- Navbar End -->
+  </header>
 
-    <!-- Hero -->
-    <section class="jumbotron jumbotron-fluid">
-      <div class="container">
-        <div class="jumbotron text-start">
-          <h1 class="display-1"></h1>
-          <h1 class="display-2"></h1>
-          <hr class="my-2 shadow-sm" />
-          <p class="lead"></p>
-        </div>
-      </div>
-    </section>
-    <!-- Hero End -->
+  <!-- Main Content: Hero Section Only -->
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <!-- Hero Text Column -->
+        <div class="hero-content">
+          <p class="eyebrow animate-fade-up">Personal Portfolio</p>
 
-    <!-- About -->
-    <section id="about">
-      <div class="container">
-        <div class="row justify-content-center text-center mb-5">
-          <div class="col">
-            <h2>Tentang Saya</h2>
-          </div>
-        </div>
-        <hr class="my-2 shadow-sm mb-5" />
-        <!-- deskripsi -->
-        <div class="row justify-content-center text-center mb-5">
-          <div class="col-md-7" data-aos="fade-right">
-            <h4>Aji Hady Candra</h4>
-            <p>Junior UI/UX Design</p>
-            <p data-aos="fade-right" data-aos-delay="200">
-              "Sebagai seorang pemula dalam bidang UI/UX design, saya memiliki pengalaman sebagai admin selama lebih dari 3 tahun. Selama berkarir sebagai admin, saya memiliki pemahaman yang baik tentang manajemen proyek dan kemampuan untuk
-              bekerja dengan tim. Sayangnya, saya merasa tidak terinspirasi oleh pekerjaan tersebut dan ingin beralih karir ke bidang UI/UX design.
-            </p>
-            <p data-aos="fade-right" data-aos-delay="300">
-              Sebagai seorang pemula, saya memiliki minat yang besar dalam design dan teknologi. Saya sangat tertarik dengan bagaimana desain dapat mempengaruhi keseluruhan user experience. Oleh karena itu, saya memutuskan untuk mempelajari
-              tentang UI/UX design dan mengasah kemampuan saya dalam hal ini. Saya memiliki beberapa proyek yang saya lakukan secara mandiri dan melalui kelas online untuk memperkuat pemahaman dan kemampuan saya dalam bidang ini.
-            </p>
-            <p data-aos="fade-right" data-aos-delay="400">
-              Saya memahami bahwa saya masih pemula dalam bidang ini, namun saya sangat antusias untuk belajar dan berkembang. Saya yakin bahwa pengalaman dan minat saya akan membantu saya menjadi seorang desainer UI/UX yang sukses. Saya
-              siap untuk mengambil tantangan baru dan berkembang dalam bidang ini."
-            </p>
-          </div>
-          <div class="col-md-5" data-aos="fade-left" data-aos-delay="200">
-            <img src="img/Projects/Profile.png" class="img-fluid" alt="Profile" />
-          </div>
-        </div>
-      </div>
-      <!-- Skill -->
-      <div class="container">
-        <div class="row justify-content-center mb-2">
-          <div class="col-md">
-            <h5>Software & Skill</h5>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-md-6" data-aos="fade-right">
-            <p>Main Software</p>
-          </div>
-          <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
-            <p>Figma, Adobe Xd, Adobe Illustrator, Adobe Photoshop, Microsoft Office.</p>
-            <p>JavaScript, CSS, HTML.</p>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-md-6" data-aos="fade-right">
-            <p>Main Skills</p>
-          </div>
-          <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
-            <p>Design Thinking, Wireframing, Prototyping, Design Research, User Research</p>
-            <p>Problem Solving, Komunikasi, Teamworking, Kolaborasi</p>
-          </div>
-        </div>
-        <div class="row justify-content-center mb-5">
-          <div class="col-md-6" data-aos="fade-right">
-            <p>Resume</p>
-          </div>
-          <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
-            <p><a href="https://drive.google.com/file/d/1ESnWUO8PPZ1Y3qaIwDO4b8Ajt4it9hjj/view?usp=sharing" class="card-link text-decoration-none">View Resume</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- About End -->
+          <h1 class="hero-name animate-fade-up delay-1">
+            Aji Hady Candra
+          </h1>
 
-    <!-- Projects -->
-    <section id="projects">
-      <div class="container">
-        <div class="row text-center mb-5">
-          <div class="col">
-            <h2>My Projects</h2>
+          <p class="hero-headline animate-fade-up delay-2">
+            <span class="headline-item">Administrative Operations</span>
+            <span class="divider" aria-hidden="true">|</span>
+            <span class="headline-item">Information Systems</span>
+            <span class="divider" aria-hidden="true">|</span>
+            <span class="headline-item">UI/UX Design</span>
+          </p>
+
+          <p class="hero-description animate-fade-up delay-3">
+            Informatics Engineering graduate with experience in information systems,
+            program administration, operational coordination, maintenance
+            administration, and UI/UX design.
+          </p>
+
+          <div class="hero-actions animate-fade-up delay-4">
+            <a
+              href="#projects"
+              class="btn btn-primary"
+              id="view-work-btn"
+              data-nav-target="projects"
+              data-section-link="Projects"
+            >
+              <span>View My Work</span>
+              <svg
+                class="btn-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a
+              href="assets/documents/CV-Aji-Hady-Candra.pdf"
+              download="CV-Aji-Hady-Candra.pdf"
+              class="btn btn-outline"
+              id="download-cv-btn"
+            >
+              <svg
+                class="btn-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download CV</span>
+            </a>
           </div>
         </div>
-        <hr class="my-2 shadow-sm mb-5" />
-        <div class="row justify-content-center">
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-duration="500">
-              <img src="img/Projects/1.jpg" class="card-img-top" alt="Projects 1" />
-              <div class="card-body">
-                <p class="card-title">
-                  <a href="https://ajihadycandra.github.io/design-web-smallmedium/" class="card-link text-decoration-none"> 01 | Design: Web Small Medium </a>
-                </p>
-                <p class="card-text">Website Small Medium dibuat dengan Bootstrap 5 sesuai dengan pembelajaran di Skilvul.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-duration="500" data-aos-delay="100">
-              <img src="img/Projects/2.jpg" class="card-img-top" alt="Projects 2" />
-              <div class="card-body">
-                <p class="card-title">
-                  <a href="https://medium.com/@ajihadycandra/ui-ux-case-study-krealogi-by-du-anyam-e6601a5a2af9" class="card-link text-decoration-none"> 02 | UI/UX Case Study: Krealogi by Du Anyam </a>
-                </p>
-                <p class="card-text">
-                  Project ini bagian dari program pelatihan UI/UX Design di Skilvul, dalam rangka Program Digital Talent Scholarship Kementerian Komunikasi dan Informatika. Krealogi adalah Challenges Partner yang bertujuan untuk membuat
-                  desain aplikasi yang lebih ramah pengguna bagi vendor, produsen, dan penjual Krealogi.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-duration="500" data-aos-delay="200">
-              <img src="img/projects/3.jpg" class="card-img-top" alt="Projects 3" />
-              <div class="card-body">
-                <p class="card-title">
-                  <a href="https://www.behance.net/gallery/157764721/DESIGN-LANDINGPAGE" class="card-link text-decoration-none"> 03 | Design: landingpage </a>
-                </p>
-                <p class="card-text">
-                  Desain landingpage yang baik dapat meningkatkan produktivitas dan membantu pengguna fokus pada tugas mereka, mengurangi stres dan kebingungan, serta meningkatkan rasa percaya diri. Oleh karena itu, pemilihan desain yang
-                  tepat sangat penting.
-                </p>
-              </div>
-            </div>
-          </div>
-          <!-- <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-duration="500" data-aos-delay="300">
-              <img src="img/projects/3.jpg" class="card-img-top" alt="Projects 4" />
-              <div class="card-body">
-                <p class="card-title">
-                  <a href="https://medium.com/@ajihadycandra/ui-ux-case-study-krealogi-by-du-anyam-e6601a5a2af9" class="card-link text-decoration-none"> 04 | </a>
-                </p>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-3">
-            <div class="card" data-aos="flip-left" data-aos-duration="500" data-aos-delay="400">
-              <img src="img/projects/1.jpg" class="card-img-top" alt="Projects 5" />
-              <div class="card-body">
-                <p class="card-title">
-                  <a href="https://medium.com/@ajihadycandra/ui-ux-case-study-krealogi-by-du-anyam-e6601a5a2af9" class="card-link text-decoration-none"> 05 | </a>
-                </p>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-              </div>
-            </div>
-          </div> -->
-        </div>
-      </div>
-    </section>
-    <!-- Projects End -->
 
-    <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="row justify-content-center text-center mb-5">
-          <div class="col">
-            <h2>Kontak</h2>
-          </div>
-        </div>
-        <hr class="my-2 shadow-sm mb-5" />
-
-        <div class="row justify-content-center mb-5">
-          <div class="col-md-6">
-            <!-- Dismissig -->
-            <div class="alert alert-success alert-dismissible fade show d-none my-alert" role="alert">
-              <strong>Terimakasih!</strong> Pesan Anda sudah Saya terima.
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <!-- Hero Profile Photo Column -->
+        <div class="hero-visual animate-fade-up delay-2">
+          <div class="profile-frame">
+            <div class="profile-accent-backdrop" aria-hidden="true"></div>
+            <div class="profile-card">
+              <img
+                src="assets/images/profile.jpg"
+                alt="Aji Hady Candra professional profile photo"
+                class="profile-photo"
+              />
             </div>
-            <!-- Form -->
-            <form name="portofolio-contact-form">
-              <div class="mb-3">
-                <label for="name" class="form-label">Nama Lengkap</label>
-                <input type="text" class="form-control" id="name" aria-describedby="name" name="nama" />
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" aria-describedby="email" name="email" />
-              </div>
-              <div class="mb-3">
-                <label for="pesan" class="form-label">Pesan</label>
-                <textarea class="form-control" id="pesan" rows="3" name="pesan"></textarea>
-              </div>
-              <div class="d-grid gap-2 max-auto">
-                <button type="submit" class="btn btn-primary btn-kirim">Kirim</button>
-
-                <!-- btn spiner -->
-                <button class="btn btn-primary btn-loading d-none" type="button" disabled>
-                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                  Loading...
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       </div>
     </section>
-    <!-- Contact End -->
 
-    <!-- Footer -->
-    <footer class="footer text-center pb-5" style="background-color: var(--bs-body-bg)">
+    <!-- About Me Section -->
+    <section id="about" class="about section" aria-labelledby="about-heading">
       <div class="container">
-        <hr class="my-2 shadow-sm mb-4" />
-        <div class="social mb-3">
-          <a href="https://github.com/ajihadycandra/"><i class="bi bi-github ms-3"></i></a>
-          <a href="https://www.behance.net/ajihadycandra"><i class="bi bi-behance ms-3"></i></a>
-          <a href="https://medium.com/@ajihadycandra"><i class="bi bi-medium ms-3"></i></a>
-          <a href="https://www.linkedin.com/in/ajihadycandra/"><i class="bi bi-linkedin ms-3"></i></a>
-        </div>
+        <div class="about-grid">
+          <!-- Left Column: Narrative Introduction -->
+          <div class="about-narrative reveal">
+            <p class="eyebrow">Profile</p>
+            <h2 id="about-heading" class="section-title">About Me</h2>
 
-        <div class="links mb-4">
-          <a href="#home" class="ms-2">Beranda</a>
-          <a href="#about" class="ms-2">Tentang saya</a>
-          <a href="#projects" class="ms-2">Projects</a>
-          <a href="#contact" class="ms-2">Kontak</a>
-        </div>
+            <div class="about-text">
+              <p>
+                I am an <span class="text-emphasis">Informatics Engineering</span>
+                graduate from Pasundan University with professional experience in
+                <span class="text-emphasis">information systems administration</span>,
+                <span class="text-emphasis">operational administration</span>,
+                <span class="text-emphasis">maintenance administration</span>, and
+                <span class="text-emphasis">UI/UX design</span>.
+              </p>
 
-        <div class="credit">
-          <p>Created with <i class="bi bi-heart-fill text-danger"></i> by <a href="#" class="fw-bold">Aji Hady Candra</a></p>
+              <p>
+                My professional background includes
+                <span class="text-emphasis">managing administrative processes</span>,
+                <span class="text-emphasis">processing data</span>, supporting
+                operational activities, and designing
+                <span class="text-emphasis">user-centered digital interfaces</span>.
+              </p>
+
+              <p>
+                I am interested in combining administrative expertise with
+                technology to improve
+                <span class="text-emphasis">information management</span>,
+                <span class="text-emphasis">operational efficiency</span>, and
+                <span class="text-emphasis">digital experiences</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Professional Background & Education -->
+          <div class="about-details reveal">
+            <div class="about-block">
+              <h3 class="about-subtitle">Professional Background</h3>
+              <ul class="focus-list">
+                <li class="card focus-card">
+                  <span class="focus-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                  </span>
+                  <div class="focus-body">
+                    <h4 class="focus-title">Information Systems Administration</h4>
+                    <p class="focus-description">Program administration, data management, and LMS administration.</p>
+                  </div>
+                </li>
+
+                <li class="card focus-card">
+                  <span class="focus-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                  </span>
+                  <div class="focus-body">
+                    <h4 class="focus-title">Maintenance Administration</h4>
+                    <p class="focus-description">Inventory management, spare-parts monitoring, and maintenance coordination.</p>
+                  </div>
+                </li>
+
+                <li class="card focus-card">
+                  <span class="focus-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
+                      <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
+                      <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
+                      <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path>
+                      <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>
+                    </svg>
+                  </span>
+                  <div class="focus-body">
+                    <h4 class="focus-title">UI/UX Design</h4>
+                    <p class="focus-description">User research, wireframing, prototyping, and interface design.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="about-block">
+              <h3 class="about-subtitle">Education</h3>
+              <article class="card education-card">
+                <div class="education-header">
+                  <span class="focus-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 class="education-degree">Bachelor's Degree in Informatics Engineering</h4>
+                    <p class="education-university">Pasundan University &ndash; Bandung</p>
+                  </div>
+                </div>
+
+                <dl class="education-meta">
+                  <div class="education-meta-item">
+                    <dt>Graduation</dt>
+                    <dd>July 2015</dd>
+                  </div>
+                  <div class="education-meta-item">
+                    <dt>GPA</dt>
+                    <dd>3.05</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
-    </footer>
-    <!-- Footer End -->
+    </section>
 
-    <!-- Option 1: Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
+    <section id="experience" class="experience section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="experience-heading reveal">
+          <h2 id="experience-heading" class="section-title">Professional Experience</h2>
+          <p>My professional journey and work experience.</p>
+        </div>
 
-    <!-- Submit Form to Google Sheets -->
-    <script>
-      const scriptURL = "https://script.google.com/macros/s/AKfycbzJBzrpIDvp1KUaSm1ulcZbu4AoV3pdThycT0V3QiZn5yxiG5LBC-SwJdGfo-EtOO9Ceg/exec";
-      const form = document.forms["portofolio-contact-form"];
-      const btnKirim = document.querySelector(".btn-kirim");
-      const btnLoading = document.querySelector(".btn-loading");
-      const myAlert = document.querySelector(".my-alert");
+        <ol class="experience-timeline">
+          <li class="experience-item reveal">
+            <span class="experience-marker" aria-hidden="true"></span>
+            <article class="experience-card">
+              <p class="experience-period"><time datetime="2023-03">March 2023</time> &ndash; <time datetime="2023-09">September 2023</time></p>
+              <h3 class="experience-role">UI/UX Designer Intern</h3>
+              <p class="experience-company">PT Toko Rumahan Indonesia</p>
+              <ul class="experience-responsibilities">
+                <li>Conducted user research and analyzed business requirements.</li>
+                <li>Developed user flows, wireframes, prototypes, and high-fidelity designs.</li>
+                <li>Conducted usability testing and design iterations.</li>
+                <li>Collaborated with developers and product stakeholders.</li>
+              </ul>
+            </article>
+          </li>
+          <li class="experience-item reveal">
+            <span class="experience-marker" aria-hidden="true"></span>
+            <article class="experience-card">
+              <p class="experience-period"><time datetime="2018-12">December 2018</time> &ndash; <time datetime="2022-06">June 2022</time></p>
+              <h3 class="experience-role">MIS Administrator</h3>
+              <p class="experience-company">PPPPTK dan PLB</p>
+              <ul class="experience-responsibilities">
+                <li>Managed administrative processes for education programs, including PKB, CKS, PKS, and PSP.</li>
+                <li>Processed participant data, program reports, BAST, and LPJ.</li>
+                <li>Managed LMS class information, schedules, and learning activities.</li>
+                <li>Supported financial administration, billing, and fund return processes.</li>
+              </ul>
+            </article>
+          </li>
+          <li class="experience-item reveal">
+            <span class="experience-marker" aria-hidden="true"></span>
+            <article class="experience-card">
+              <p class="experience-period"><time datetime="2018-01">January 2018</time> &ndash; <time datetime="2018-06">June 2018</time></p>
+              <h3 class="experience-role">Admin Maintenance</h3>
+              <p class="experience-company">PT Indo Apparel Machinery</p>
+              <ul class="experience-responsibilities">
+                <li>Managed equipment and spare-part inventory.</li>
+                <li>Monitored stock availability, procurement requirements, and stock opname.</li>
+                <li>Coordinated technician schedules and maintenance activities.</li>
+                <li>Prepared maintenance administration records and reports.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        // ketika tombol submit di klik
-        // tampilkan tombol loading, hilangkan tombol kirim
-        btnLoading.classList.toggle("d-none");
-        btnKirim.classList.toggle("d-none");
-        fetch(scriptURL, { method: "POST", body: new FormData(form) })
-          .then((response) => {
-            // tampilkan tombol kirim, hilangkan tombol loading
-            btnLoading.classList.toggle("d-none");
-            btnKirim.classList.toggle("d-none");
-            // tampilkan alert
-            myAlert.classList.toggle("d-none");
-            // reset form
-            form.reset();
-            console.log("Success!", response);
-          })
-          .catch((error) => console.error("Error!", error.message));
-      });
-    </script>
+    <section id="skills" class="skills section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="skills-heading reveal">
+          <h2 id="skills-heading" class="section-title">Skills &amp; Expertise</h2>
+          <p>A combination of administrative expertise, digital tools, and design capabilities.</p>
+        </div>
 
-    <!-- AOS -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      const galleryImage = document.querySelectorAll(".gallery-img");
+        <div class="skills-grid">
+          <article class="card skill-card reveal" aria-labelledby="administrative-skills-heading">
+            <div class="skill-card-heading">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"></path>
+                </svg>
+              </span>
+              <h3 id="administrative-skills-heading" class="skill-category-title">Administrative Skills</h3>
+            </div>
+            <ul class="skill-chips" aria-label="Administrative skills">
+              <li class="skill-chip">Administrative Assistance</li>
+              <li class="skill-chip">Data Entry</li>
+              <li class="skill-chip">Information Management</li>
+              <li class="skill-chip">Operational Administration</li>
+              <li class="skill-chip">Inventory Management</li>
+              <li class="skill-chip">Maintenance Administration</li>
+            </ul>
+          </article>
 
-      galleryImage.forEach((img, i) => {
-        img.dataset.aos = "fade-down";
-        img.dataset.aosDelay = i * 100;
-        img.dataset.aosDuration = 1000;
-      });
+          <article class="card skill-card reveal" aria-labelledby="digital-skills-heading">
+            <div class="skill-card-heading">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="14" rx="2"></rect>
+                  <path d="M8 21h8M12 17v4M7 7h4v4H7zM14 7h3M14 10h3M7 14h10"></path>
+                </svg>
+              </span>
+              <h3 id="digital-skills-heading" class="skill-category-title">Digital &amp; Office Tools</h3>
+            </div>
+            <ul class="skill-chips" aria-label="Digital and office tools">
+              <li class="skill-chip">Microsoft Excel</li>
+              <li class="skill-chip">Microsoft Word</li>
+              <li class="skill-chip">Google Sheets</li>
+              <li class="skill-chip">Learning Management System (LMS)</li>
+              <li class="skill-chip">Figma</li>
+              <li class="skill-chip">Adobe XD</li>
+            </ul>
+          </article>
 
-      AOS.init({
-        once: true,
-        duration: 2000,
-      });
-    </script>
+          <article class="card skill-card reveal" aria-labelledby="technical-skills-heading">
+            <div class="skill-card-heading">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path>
+                </svg>
+              </span>
+              <h3 id="technical-skills-heading" class="skill-category-title">UI/UX &amp; Technical Skills</h3>
+            </div>
+            <div class="skill-groups">
+              <div class="skill-group">
+                <h4 class="skill-group-title">Professional design skills</h4>
+                <ul class="skill-chips" aria-label="Professional design skills">
+                  <li class="skill-chip">User Research</li>
+                  <li class="skill-chip">Wireframing</li>
+                  <li class="skill-chip">Prototyping</li>
+                  <li class="skill-chip">UI Design</li>
+                </ul>
+              </div>
+              <div class="skill-group skill-group-learning">
+                <h4 class="skill-group-title">Currently learning</h4>
+                <ul class="skill-chips" aria-label="Currently learning technical skills">
+                  <li class="skill-chip skill-chip-learning">HTML</li>
+                  <li class="skill-chip skill-chip-learning">CSS</li>
+                  <li class="skill-chip skill-chip-learning">JavaScript</li>
+                  <li class="skill-chip skill-chip-learning">MySQL</li>
+                  <li class="skill-chip skill-chip-learning">SQL Fundamentals</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/TextPlugin.min.js"></script>
-    <script>
-      gsap.registerPlugin(TextPlugin);
-      gsap.to(".display-1", { duration: 1.5, delay: 1, text: "Hallo!" });
-      gsap.to(".display-2", { duration: 1.5, delay: 2, text: "Everyone" });
-      gsap.to(".lead", { duration: 1.5, delay: 3, text: "Im, Aji Hady Candra | Junior UI/UX Designer" });
-      gsap.from(".jumbotron img", { duration: 1, rotateY: 360, opacity: 0 });
-      gsap.from(".navbar", { duration: 1.5, y: "-100%", opacity: 0, ease: "bounce" });
-      // gsap.from(".display-4", { duration: 1, x: "-50%", opacity: 0, delay: 0.5, ease: "back" });
-    </script>
+    <section id="projects" class="projects section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="projects-heading reveal">
+          <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+          <p>A selection of my professional UI/UX design work, product improvements, and design case studies.</p>
+        </div>
 
-    <!-- Dark Mode -->
-    <script>
-      (() => {
-        "use strict";
+        <div class="projects-grid">
+          <a class="card project-card reveal" href="projects/nextcluster.html" aria-labelledby="project-title-nextcluster">
+            <div class="project-image-wrap">
+              <img src="assets/images/projects/nextcluster-cover.png" alt="NextCluster design process project cover" class="project-image" />
+            </div>
+            <div class="project-content">
+              <p class="project-category">Professional Project <span aria-hidden="true">|</span> UI/UX Design</p>
+              <h3 id="project-title-nextcluster" class="project-title">NextCluster &ndash; Design Process</h3>
+              <p class="project-description">Contributed to the redesign of NextCluster, an IT administration platform, including interface improvements, feature development, design guidelines, and interactive prototyping.</p>
+            </div>
+          </a>
 
-        const storedTheme = localStorage.getItem("theme");
+          <a class="card project-card reveal" href="projects/nextapi.html" aria-labelledby="project-title-nextapi">
+            <div class="project-image-wrap">
+              <img src="assets/images/projects/nextapi-cover.png" alt="NextAPI feature enhancement project cover" class="project-image" />
+            </div>
+            <div class="project-content">
+              <p class="project-category">Professional Project <span aria-hidden="true">|</span> UI/UX Design</p>
+              <h3 id="project-title-nextapi" class="project-title">NextAPI &ndash; Feature Enhancement</h3>
+              <p class="project-description">Worked on improving the NextAPI interface, focusing on Endpoint feature redesign, user research, competitor analysis, wireframing, and high-fidelity prototyping.</p>
+            </div>
+          </a>
 
-        const getPreferredTheme = () => {
-          if (storedTheme) {
-            return storedTheme;
-          }
+          <a class="card project-card reveal" href="projects/bank-jago-lastwish.html" aria-labelledby="project-title-bank-jago">
+            <div class="project-image-wrap">
+              <img src="assets/images/projects/bank-jago-lastwish-cover.png" alt="Bank Jago Last Wish UI/UX case study cover" class="project-image" />
+            </div>
+            <div class="project-content">
+              <p class="project-category">Portfolio Plus Challenge <span aria-hidden="true">|</span> UI/UX Design</p>
+              <h3 id="project-title-bank-jago" class="project-title">Bank Jago &ndash; Last Wish</h3>
+              <p class="project-description">A digital banking design challenge exploring a life insurance experience through user research, empathy mapping, competitive analysis, interface design, and interaction design.</p>
+            </div>
+          </a>
 
-          return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        };
+          <a class="card project-card reveal" href="projects/krealogi-crm.html" aria-labelledby="project-title-krealogi">
+            <div class="project-image-wrap">
+              <img src="assets/images/projects/krealogi-crm-cover.png" alt="Krealogi Simple CRM UI/UX case study cover" class="project-image" />
+            </div>
+            <div class="project-content">
+              <p class="project-category">Digital Talent Scholarship <span aria-hidden="true">|</span> UI/UX Design</p>
+              <h3 id="project-title-krealogi" class="project-title">Krealogi &ndash; Simple CRM</h3>
+              <p class="project-description">A team-based CRM application design project using Design Thinking to develop a more user-friendly experience for vendors, producers, and sellers.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        const setTheme = function (theme) {
-          if (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            document.documentElement.setAttribute("data-bs-theme", "dark");
-          } else {
-            document.documentElement.setAttribute("data-bs-theme", theme);
-          }
-        };
+  <!-- Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Aji Hady Candra. All rights reserved.</p>
+    </div>
+  </footer>
 
-        setTheme(getPreferredTheme());
+  <!-- Interactive Feedback Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        const showActiveTheme = (theme) => {
-          const activeThemeIcon = document.querySelector(".theme-icon-active");
-          const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`);
-          const iconOfActiveBtn = btnToActive.querySelector("i").dataset.themeIcon;
-
-          document.querySelectorAll("[data-bs-theme-value]").forEach((element) => {
-            element.classList.remove("active");
-          });
-
-          btnToActive.classList.add("active");
-          activeThemeIcon.classList.remove(activeThemeIcon.dataset.themeIconActive);
-          activeThemeIcon.classList.add(iconOfActiveBtn);
-          activeThemeIcon.dataset.iconActive = iconOfActiveBtn;
-        };
-
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-          if (storedTheme !== "light" || storedTheme !== "dark") {
-            setTheme(getPreferredTheme());
-          }
-        });
-
-        window.addEventListener("DOMContentLoaded", () => {
-          showActiveTheme(getPreferredTheme());
-
-          document.querySelectorAll("[data-bs-theme-value]").forEach((toggle) => {
-            toggle.addEventListener("click", () => {
-              const theme = toggle.getAttribute("data-bs-theme-value");
-              localStorage.setItem("theme", theme);
-              setTheme(theme);
-              showActiveTheme(theme);
-            });
-          });
-        });
-      })();
-    </script>
-  </body>
+  <!-- Vanilla JavaScript -->
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+</body>
 </html>

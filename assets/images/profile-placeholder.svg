@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Profile photo placeholder">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#eff6ff" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#bg-grad)" />
+
+  <!-- Subtle decorative circles -->
+  <circle cx="330" cy="85" r="90" fill="#dbeafe" opacity="0.45" />
+  <circle cx="70" cy="420" r="110" fill="#eff6ff" opacity="0.9" />
+
+  <!-- Minimalist portrait silhouette -->
+  <g transform="translate(100, 115)">
+    <circle cx="100" cy="70" r="46" fill="url(#accent-grad)" />
+    <path
+      d="M22 208C22 162.713 56.9218 126 100 126C143.078 126 178 162.713 178 208"
+      fill="url(#accent-grad)"
+    />
+  </g>
+
+  <!-- Subtle placeholder pill -->
+  <rect x="125" y="388" width="150" height="32" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text
+    x="200" y="409"
+    text-anchor="middle"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="11"
+    font-weight="600"
+    letter-spacing="1.2"
+    fill="#64748b"
+  >
+    PROFILE PHOTO
+  </text>
+</svg>

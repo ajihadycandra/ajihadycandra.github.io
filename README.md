@@ -1,28 +1,16 @@
-# Personal Portfolio Website — Aji Hady Candra
+# React + Vite
 
-Proyek website personal portfolio yang dibangun menggunakan **HTML**, **CSS**, dan **Vanilla JavaScript** (tanpa framework atau backend).
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Struktur Folder
+Currently, two official plugins are available:
 
-```text
-Portofolio-Aji/
-├── index.html          # Struktur navigasi & Hero Section
-├── css/
-│   └── style.css       # Desain minimalis (white/off-white, navy & blue, font Inter, responsif)
-├── js/
-│   └── script.js       # Logika navigasi, menu mobile, scroll header, & notifikasi tombol
-├── assets/
-│   ├── documents/      # Folder untuk file CV (CV-Aji-Hady-Candra.pdf)
-│   └── images/         # Folder untuk foto profil & aset visual
-└── README.md           # Dokumentasi proyek
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Tahap Saat Ini
+## React Compiler
 
-- **Navigation Bar:** Sticky header dengan brand, tautan navigasi (*Home*, *About*, *Work*, *Contact*), dan menu hamburger responsif untuk perangkat mobile.
-- **Hero Section:** Menampilkan nama, headline keahlian, deskripsi singkat, dua tombol utama (*View My Work* dan *Download CV*), bingkai *placeholder* foto profil, serta animasi masuk yang halus.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Cara Menjalankan di Browser
+## Expanding the ESLint configuration
 
-1. Buka folder `Portofolio-Aji` di File Explorer, lalu klik dua kali **`index.html`**.
-2. Atau jalankan server lokal dari terminal (`python -m http.server 8000`) lalu buka `http://localhost:8000`.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

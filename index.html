@@ -18,7 +18,20 @@
           savedTheme || (systemPrefersDark ? "dark" : "light");
       })();
     </script>
-    <title>portofolio-aji-v2</title>
+    <script>
+      (() => {
+        if (window.location.pathname !== "/") return;
+
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("__ghpages_redirect");
+        if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//")) {
+          return;
+        }
+
+        window.history.replaceState(null, "", redirect);
+      })();
+    </script>
+    <title>aji h.c.</title>
   </head>
   <body>
     <div id="root"></div>

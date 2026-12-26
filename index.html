@@ -4,18 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <meta
-  name="description"
-  content="Aji Hady Candra – Informatics Engineering graduate with experience in administration, operations, information systems management, and UI/UX design."
-/>
+      name="description"
+      content="Aji Hady Candra – Informatics Engineering graduate with experience in administration, operations, information systems management, and UI/UX design."
+    />
     <script>
       (() => {
         const savedTheme = localStorage.getItem("portfolio-theme");
-        const systemPrefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
         document.documentElement.dataset.theme =
-          savedTheme || (systemPrefersDark ? "dark" : "light");
+          savedTheme === "dark" ? "dark" : "light";
       })();
     </script>
     <script>
@@ -24,7 +27,11 @@
 
         const params = new URLSearchParams(window.location.search);
         const redirect = params.get("__ghpages_redirect");
-        if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//")) {
+        if (
+          !redirect ||
+          !redirect.startsWith("/") ||
+          redirect.startsWith("//")
+        ) {
           return;
         }
 

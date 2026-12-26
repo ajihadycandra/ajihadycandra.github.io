@@ -1,17 +1,14 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 const cvHref = "/documents/Aji-Hady-Candra-CV.pdf";
-
-const sectionIds = [
-  "home",
-  "about",
-  "experience",
-  "skills",
-  "projects",
-  "contact",
+const navItems = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Work" },
+  { id: "contact", label: "Contact" },
 ];
+const spySections = ["home", "about", "skills", "projects", "contact"];
 
 function getScrollBehavior() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -26,208 +23,127 @@ function Navbar() {
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light",
   );
-
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
-
   const location = useLocation();
   const navigate = useNavigate();
-
   const isProjectRoute = location.pathname.startsWith("/projects/");
   const visuallyActive = isProjectRoute ? "projects" : activeSection;
 
-  // Follow system theme when no manual preference exists.
-  useEffect(() => {
-    const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const followSystemTheme = () => {
-      if (localStorage.getItem("portfolio-theme") === null) {
-        setTheme(colorScheme.matches ? "dark" : "light");
-      }
-    };
-
-    colorScheme.addEventListener("change", followSystemTheme);
-
-    return () => {
-      colorScheme.removeEventListener("change", followSystemTheme);
-    };
-  }, []);
-
-  // Apply theme to document.
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
 
-  // Update header appearance when scrolling.
   useEffect(() => {
-    const updateHeaderState = () => {
-      setScrolled(window.scrollY > 12);
-    };
-
+    const updateHeaderState = () => setScrolled(window.scrollY > 12);
     updateHeaderState();
-
-    window.addEventListener("scroll", updateHeaderState, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", updateHeaderState);
-    };
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeaderState);
   }, []);
 
-  // Track active homepage section.
   useEffect(() => {
     if (isProjectRoute) return undefined;
-
     const updateActiveSection = () => {
-      const sections = sectionIds
+      const sections = spySections
         .map((id) => document.getElementById(id))
         .filter(Boolean);
-
-      if (sections.length === 0) return;
-
-      const headerHeight =
-        headerRef.current?.getBoundingClientRect().height ?? 88;
-
-      const threshold = headerHeight + 32;
-
-      const atPageEnd =
+      if (!sections.length) return;
+      const threshold =
+        (headerRef.current?.getBoundingClientRect().height ?? 88) + 32;
+      if (
         window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 4;
-
-      if (atPageEnd) {
+        document.documentElement.scrollHeight - 4
+      ) {
         setActiveSection("contact");
         return;
       }
-
-      let currentSection = "home";
-
+      let current = "home";
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top <= threshold) {
-          currentSection = section.id;
+          current = section.id;
         }
       });
-
-      setActiveSection((current) =>
-        current === currentSection ? current : currentSection,
+      setActiveSection((previous) =>
+        previous === current ? previous : current,
       );
     };
-
     updateActiveSection();
-
-    window.addEventListener("scroll", updateActiveSection, {
-      passive: true,
-    });
-
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
     window.addEventListener("resize", updateActiveSection);
-
     return () => {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
     };
   }, [isProjectRoute, location.pathname]);
 
-  // Handle Escape key and outside click.
   useEffect(() => {
     if (!menuOpen) return undefined;
-
     const closeOnEscape = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
-
     const closeOnOutsideClick = (event) => {
-      if (!headerRef.current?.contains(event.target)) {
-        setMenuOpen(false);
-      }
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
     };
-
     document.addEventListener("keydown", closeOnEscape);
     document.addEventListener("pointerdown", closeOnOutsideClick);
-
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
       document.removeEventListener("pointerdown", closeOnOutsideClick);
     };
   }, [menuOpen]);
 
-  // Handle direct section navigation from URL hash.
   useEffect(() => {
     if (isProjectRoute || !location.hash) return undefined;
-
-    const sectionId = location.hash.slice(1);
-
     const frame = window.requestAnimationFrame(() => {
-      const section = document.getElementById(sectionId);
-
+      const section = document.getElementById(location.hash.slice(1));
       if (!section) return;
-
       const headerHeight =
         headerRef.current?.getBoundingClientRect().height ?? 88;
-
-      const top =
-        window.scrollY +
-        section.getBoundingClientRect().top -
-        headerHeight -
-        16;
-
       window.scrollTo({
-        top: Math.max(0, top),
+        top: Math.max(
+          0,
+          window.scrollY +
+            section.getBoundingClientRect().top -
+            headerHeight -
+            16,
+        ),
         behavior: getScrollBehavior(),
       });
     });
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-    };
+    return () => window.cancelAnimationFrame(frame);
   }, [isProjectRoute, location.hash, location.pathname]);
 
-  // Close mobile navigation.
   const closeMenu = () => {
     setMenuOpen(false);
-
-    if (menuOpen) {
-      window.requestAnimationFrame(() => {
-        menuButtonRef.current?.focus();
-      });
-    }
   };
 
-  // Navigate to homepage section.
   const selectSection = (sectionId) => {
     setActiveSection(sectionId);
     closeMenu();
-
-    if (!isProjectRoute) {
-      const section = document.getElementById(sectionId);
-
-      if (section) {
-        const headerHeight =
-          headerRef.current?.getBoundingClientRect().height ?? 88;
-
-        const top =
-          window.scrollY +
+    if (isProjectRoute) return;
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    const headerHeight =
+      headerRef.current?.getBoundingClientRect().height ?? 88;
+    window.history.replaceState(null, "", `#${sectionId}`);
+    window.scrollTo({
+      top: Math.max(
+        0,
+        window.scrollY +
           section.getBoundingClientRect().top -
           headerHeight -
-          16;
-
-        window.history.replaceState(null, "", `#${sectionId}`);
-
-        window.scrollTo({
-          top: Math.max(0, top),
-          behavior: getScrollBehavior(),
-        });
-      }
-    }
+          16,
+      ),
+      behavior: getScrollBehavior(),
+    });
   };
 
-  // Navigate from project pages to homepage sections.
   const handleSectionNavigation = (event, sectionId) => {
     event.preventDefault();
-
     if (isProjectRoute) {
       closeMenu();
       navigate(`/#${sectionId}`);
@@ -236,140 +152,171 @@ function Navbar() {
     }
   };
 
-  // Toggle dark/light theme.
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
-
     localStorage.setItem("portfolio-theme", nextTheme);
     setTheme(nextTheme);
   };
 
   return (
     <header
-      className={`site-header${scrolled ? " site-header--scrolled" : ""}`}
       ref={headerRef}
+      className="site-header fixed inset-x-0 top-3 z-50 mx-auto block w-[min(calc(100%-24px),860px)] [transform:none] border-0 bg-transparent shadow-none backdrop-blur-none md:top-4 md:w-[min(calc(100%-48px),860px)]"
     >
-      <a
-        href="/#home"
-        className="brand"
-        onClick={(event) => {
-          event.preventDefault();
-
-          if (isProjectRoute) {
-            navigate("/#home");
-          } else {
-            selectSection("home");
-          }
-        }}
+      <div
+        className={`relative grid w-full grid-cols-[1fr_auto] items-center gap-2 rounded-full border border-[var(--color-header-border)] px-4 py-1.5 shadow-[0_10px_30px_rgba(15,23,42,0.1)] backdrop-blur-md transition-colors md:grid-cols-[1fr_auto_1fr] md:gap-3 md:px-5 md:py-1.5 ${
+          scrolled
+            ? "bg-[var(--color-header-scrolled-surface)]"
+            : "bg-[var(--color-header-surface)]"
+        }`}
       >
-        AJI H.C.
-      </a>
-
-      {/* Mobile menu button */}
-      <button
-        ref={menuButtonRef}
-        className="menu-toggle"
-        type="button"
-        aria-label={
-          menuOpen ? "Close navigation menu" : "Open navigation menu"
-        }
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setMenuOpen((isOpen) => !isOpen)}
-      >
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        >
-          {menuOpen ? (
-            <path d="m6 6 12 12M18 6 6 18" />
-          ) : (
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          )}
-        </svg>
-      </button>
-
-      {/* Primary navigation */}
-      <nav
-        className={`navigation${menuOpen ? " navigation--open" : ""}`}
-        id="primary-navigation"
-        aria-label="Primary navigation"
-      >
-        {sectionIds.map((sectionId) => (
-          <a
-            key={sectionId}
-            href={`/#${sectionId}`}
-            onClick={(event) =>
-              handleSectionNavigation(event, sectionId)
-            }
-            aria-current={
-              visuallyActive === sectionId ? "location" : undefined
-            }
-          >
-            {sectionId[0].toUpperCase() + sectionId.slice(1)}
-          </a>
-        ))}
-
-        {/* Download CV */}
+        {/* LEFT: Brand -> Hero */}
         <a
-          className="nav-cv-link"
-          href={cvHref}
-          download="Aji-Hady-Candra-CV.pdf"
-          onClick={closeMenu}
-          aria-label="Download CV in PDF format"
+          href="/#home"
+          onClick={(event) => handleSectionNavigation(event, "home")}
+          aria-current={visuallyActive === "home" ? "location" : undefined}
+          className="justify-self-start font-display text-[15px] font-bold tracking-[-0.03em] whitespace-nowrap text-brand-ink transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:text-base"
         >
-          Download CV
+          aji h.c.
         </a>
-      </nav>
 
-      {/* Theme toggle */}
-      <button
-        className="theme-toggle"
-        type="button"
-        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-        aria-pressed={theme === "dark"}
-        onClick={toggleTheme}
-      >
-        {theme === "dark" ? (
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        {/* CENTER: Section links (Desktop & Tablet) */}
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className="hidden items-center justify-self-center gap-1 md:flex"
+        >
+          {navItems.map((item) => {
+            const isActive = visuallyActive === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`/#${item.id}`}
+                onClick={(event) => handleSectionNavigation(event, item.id)}
+                aria-current={isActive ? "location" : undefined}
+                className={`inline-flex min-h-10 items-center rounded-full px-3.5 py-2 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  isActive
+                    ? "bg-tint font-bold text-brand"
+                    : "font-medium text-muted-ink hover:text-brand"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* RIGHT: Download CV + Theme Toggle (+ Mobile Menu Trigger) */}
+        <div className="flex items-center justify-self-end gap-1.5 md:gap-2">
+          <a
+            href={cvHref}
+            download="Aji-Hady-Candra-CV.pdf"
+            className="hidden min-h-10 items-center justify-center rounded-full border border-line px-3.5 py-2 text-xs font-bold whitespace-nowrap text-brand-ink transition-colors hover:border-brand-border hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:inline-flex"
           >
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-          </svg>
-        ) : (
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            Download CV
+          </a>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-brand-ink transition-colors hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:hidden"
           >
-            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-          </svg>
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              {menuOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "dark"}
+            onClick={toggleTheme}
+            className="theme-toggle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-transparent text-brand-ink transition-colors hover:border-brand-border hover:bg-tint hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {theme === "dark" ? (
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+              </svg>
+            )}
+          </button>
+        </div>
+
+        {/* Mobile Menu Drawer */}
+        {menuOpen && (
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="absolute top-[calc(100%+8px)] right-0 left-0 grid grid-cols-2 gap-1.5 rounded-2xl border border-line bg-panel p-3 shadow-[0_14px_32px_rgba(15,23,42,0.14)] md:hidden"
+          >
+            {navItems.map((item) => {
+              const isActive = visuallyActive === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(event) => handleSectionNavigation(event, item.id)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`flex min-h-11 items-center justify-center rounded-xl px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                    isActive
+                      ? "bg-tint font-bold text-brand"
+                      : "font-medium text-muted-ink hover:bg-surface-muted hover:text-brand"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+
+            <a
+              href={cvHref}
+              download="Aji-Hady-Candra-CV.pdf"
+              onClick={closeMenu}
+              className="col-span-2 mt-1 flex min-h-11 items-center justify-center rounded-xl border border-line bg-canvas px-4 py-2 text-sm font-bold text-brand-ink transition-colors hover:border-brand-border hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              Download CV
+            </a>
+          </nav>
         )}
-      </button>
+      </div>
     </header>
   );
 }

@@ -49,8 +49,7 @@ test.describe("Mobile Navigation Responsive", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
-    const menuToggle = page.locator(".menu-toggle");
-
+    const menuToggle = page.getByRole("button", { name: "Open navigation menu" });
     await expect(menuToggle).toBeVisible();
     await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
   });
@@ -59,11 +58,9 @@ test.describe("Mobile Navigation Responsive", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
-    const menuToggle = page.locator(".menu-toggle");
-
+    const menuToggle = page.getByRole("button", { name: /navigation menu$/ });
     await menuToggle.click();
     await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
-
     await menuToggle.click();
     await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
   });
@@ -72,18 +69,12 @@ test.describe("Mobile Navigation Responsive", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
-    const menuToggle = page.locator(".menu-toggle");
-
+    const menuToggle = page.getByRole("button", { name: /navigation menu$/ });
     await menuToggle.click();
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
-
-    const projectsLink = page.getByRole("link", {
-      name: "Projects",
-      exact: true,
-    });
-
-    await expect(projectsLink).toBeVisible();
-    await projectsLink.click();
+    await page
+      .getByRole("navigation", { name: "Mobile navigation" })
+      .getByRole("link", { name: "Work" })
+      .click();
 
     await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
     await expect(page).toHaveURL(/#projects$/);
@@ -95,6 +86,8 @@ test.describe("Desktop Navigation Responsive", () => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto("/");
 
-    await expect(page.locator(".menu-toggle")).toBeHidden();
+    const menuToggle = page.locator('button[aria-controls="mobile-navigation"]');
+    await expect(menuToggle).toHaveCount(1);
+    await expect(menuToggle).toBeHidden();
   });
 });

@@ -8,7 +8,6 @@ import {
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
@@ -23,7 +22,6 @@ function HomePage() {
     <>
       <Hero />
       <About />
-      <Experience />
       <Skills />
       <Projects />
       <Contact />
@@ -35,7 +33,7 @@ function HomePage() {
 function App() {
   return (
     <BrowserRouter>
-      <div className="app-shell">
+      <div className="app-shell min-h-screen">
         <Navbar />
 
         <main>

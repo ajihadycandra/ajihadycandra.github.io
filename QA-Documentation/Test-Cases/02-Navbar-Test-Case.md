@@ -21,7 +21,7 @@
 | Test Scenario | Memastikan seluruh menu navigasi ditampilkan pada navbar. |
 | Preconditions | Homepage berhasil diakses. |
 | Test Steps | 1. Buka homepage. 2. Temukan elemen Primary Navigation. 3. Periksa visibilitas setiap menu navigasi. |
-| Expected Result | Menu Home, About, Experience, Skills, Projects, Contact, dan Download CV terlihat. |
+| Expected Result | Menu About, Skills, Work, dan Contact terlihat pada Primary Navigation. Tautan Download CV terlihat pada header. |
 
 ### NAV-002 – Menu aktif berubah ketika navigasi dipilih
 
@@ -47,8 +47,8 @@
 |---|---|
 | Test Scenario | Memastikan tautan Download CV mengarah ke file PDF yang benar dan dapat diunduh. |
 | Preconditions | File CV tersedia pada direktori public/documents. |
-| Test Steps | 1. Buka homepage. 2. Periksa atribut `href` dan `download`. 3. Periksa respons HTTP file CV. 4. Klik Download CV dan tangkap event download. |
-| Expected Result | File CV tersedia dengan respons HTTP 200, memiliki content type PDF, dan berhasil diunduh dengan nama `Aji-Hady-Candra-CV.pdf`. |
+| Test Steps | 1. Buka homepage. 2. Periksa atribut `href` dan `download`. 3. Periksa respons HTTP file CV. 4. Periksa isi file diawali `%PDF-`. |
+| Expected Result | File CV tersedia dengan respons HTTP 200, memiliki content type PDF, dan tautan memiliki atribut `download` bernama `Aji-Hady-Candra-CV.pdf`. |
 
 **Browser Compatibility Note:** Pengujian download sebelumnya mengalami kegagalan pada Firefox karena event download tidak terdeteksi. Setelah perbaikan, seluruh pengujian dilaporkan berhasil. Pastikan hasil akhir 219 passed sesuai dengan report baseline.
 
@@ -76,22 +76,22 @@
 |---|---|
 | Test Scenario | Memastikan navigasi mobile tertutup setelah pengguna memilih menu. |
 | Preconditions | Homepage dibuka menggunakan viewport mobile. |
-| Test Steps | 1. Buka homepage. 2. Aktifkan hamburger menu. 3. Pilih menu Projects. 4. Periksa URL dan kondisi menu. |
+| Test Steps | 1. Buka homepage. 2. Aktifkan hamburger menu. 3. Pilih menu Work pada Mobile Navigation. 4. Periksa URL dan kondisi menu. |
 | Expected Result | Pengguna diarahkan ke section Projects dan hamburger navigation tertutup. |
 
 ## 3. Test Execution Result
 
 | Test ID | Actual Result | Status |
 |---|---|---|
-| NAV-001 | Seluruh menu navigasi ditampilkan. | Passed |
+| NAV-001 | Menu navigasi dan tautan Download CV ditampilkan. | Passed |
 | NAV-002 | Menu About mendapatkan penanda aktif dan URL berubah. | Passed |
 | NAV-003 | Brand mengarahkan pengguna ke homepage. | Passed |
-| NAV-004 | File CV berhasil diakses dan diunduh setelah perbaikan Firefox. | Passed |
+| NAV-004 | Atribut tautan dan file PDF valid. | Passed |
 | NAV-005 | Dark/Light Mode berhasil diganti. | Passed |
-| NAV-006 | Hamburger menu berhasil dibuka dan ditutup. | Passed |
-| NAV-007 | Memilih menu berhasil menutup hamburger navigation. | Passed |
+| NAV-006 | Hamburger menu dapat dibuka dan ditutup dengan Escape. | Passed |
+| NAV-007 | Memilih menu Work menutup hamburger navigation. | Passed |
 
-**Execution Status:** 7 test cases passed berdasarkan hasil pengujian yang dilaporkan.
+**Execution Status (26 December 2026):** 7 passed di Chromium, Firefox, dan WebKit.
 
 ## 4. Testing Evidence
 
@@ -108,10 +108,4 @@ Evidence disimpan di folder `Test-Evidence/Navbar/`.
 
 ## 5. Test Conclusion
 
-Navbar testing dilakukan untuk memastikan seluruh fungsi navigasi portfolio berjalan dengan baik pada desktop dan mobile.
-
-Pengujian mencakup navigasi antar-section, brand navigation, pengunduhan CV, penggantian tema, serta interaksi hamburger menu.
-
-Pengujian juga mencakup pemeriksaan atribut aksesibilitas seperti `aria-current`, `aria-expanded`, dan `aria-label`.
-
-Berdasarkan hasil pengujian yang dilaporkan, seluruh 7 test cases berhasil dijalankan.
+Setelah test disesuaikan dengan desain baru, seluruh 7 test case navbar lulus.

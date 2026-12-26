@@ -151,14 +151,15 @@ test.describe("Functional Testing - Portfolio", () => {
   test("Contact Me memiliki tautan email yang benar", async ({ page }) => {
     await page.goto("/");
 
-    const contactLink = page.getByRole("link", {
-      name: "Contact Me",
-    });
+    // Tombol "Contact Me" di hero mengarah ke section Contact
+    await expect(
+      page.locator("#home").getByRole("link", { name: "Contact Me" })
+    ).toHaveAttribute("href", "#contact");
 
-    await expect(contactLink).toHaveAttribute(
-      "href",
-      "mailto:ajihadycandra@gmail.com"
-    );
+    // Tautan email ada di section Contact
+    await expect(
+      page.locator("#contact").getByRole("link", { name: "ajihadycandra@gmail.com" })
+    ).toHaveAttribute("href", "mailto:ajihadycandra@gmail.com");
   });
 
   test("LinkedIn Profile memiliki URL yang benar", async ({ page }) => {

@@ -29,9 +29,9 @@
 
 | Item | Description |
 |---|---|
-| Test Scenario | Memastikan menu Projects mengarahkan pengguna ke section Projects. |
+| Test Scenario | Memastikan menu Work mengarahkan pengguna ke section Projects. |
 | Preconditions | Homepage berhasil diakses. |
-| Test Steps | 1. Buka homepage. 2. Temukan menu Projects pada navbar. 3. Klik menu Projects. 4. Periksa URL. |
+| Test Steps | 1. Buka homepage. 2. Temukan menu Work pada navbar. 3. Klik menu Work. 4. Periksa URL. |
 | Expected Result | URL berubah dengan hash `#projects`. |
 
 ### FUNC-003 – Project Card membuka halaman detail yang benar
@@ -103,10 +103,10 @@
 
 | Item | Description |
 |---|---|
-| Test Scenario | Memastikan tombol Contact Me memiliki alamat email tujuan yang benar. |
+| Test Scenario | Memastikan Contact Me mengarah ke section Contact dan tautan email benar. |
 | Preconditions | Homepage berhasil diakses. |
-| Test Steps | 1. Buka homepage. 2. Temukan tautan Contact Me. 3. Periksa atribut `href`. |
-| Expected Result | Tautan mengarah ke `mailto:ajihadycandra@gmail.com`. |
+| Test Steps | 1. Buka homepage. 2. Periksa `href` Contact Me pada hero. 3. Periksa `href` tautan email pada section Contact. |
+| Expected Result | Contact Me mengarah ke `#contact` dan tautan email mengarah ke `mailto:ajihadycandra@gmail.com`. |
 
 ### FUNC-011 – LinkedIn Profile memiliki URL yang benar
 
@@ -197,7 +197,7 @@
 | FUNC-007 | CV accessibility | File PDF dapat diakses dengan respons yang sesuai. | Passed |
 | FUNC-008 | Dark Mode toggle | Dark Mode dan Light Mode berhasil diganti. | Passed |
 | FUNC-009 | Contact navigation | Menu Contact mengarah ke section Contact. | Passed |
-| FUNC-010 | Contact Me link | Tautan email sesuai dengan alamat tujuan. | Passed |
+| FUNC-010 | Contact Me link | Contact Me dan tautan email mengarah ke tujuan yang benar. | Passed |
 | FUNC-011 | LinkedIn Profile link | URL LinkedIn sesuai dengan profil tujuan. | Passed |
 | FUNC-012 | Lightbox Close button | Lightbox dapat dibuka dan ditutup melalui tombol Close. | Passed |
 | FUNC-013 | Lightbox Escape | Lightbox dapat ditutup menggunakan Escape. | Passed |
@@ -209,7 +209,7 @@
 
 **Total Test Cases:** 18
 
-**Execution Status:** Sesuaikan status setiap test dengan hasil aktual `functional.spec.js` pada Playwright HTML Report.
+**Execution Status (26 December 2026):** 18 passed di Chromium, Firefox, dan WebKit.
 
 ## 4. Testing Evidence
 

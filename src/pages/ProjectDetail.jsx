@@ -73,6 +73,18 @@ function ProjectDetail() {
         <div className="case-study-cover">
           <img src={project.image} alt={project.alt} />
         </div>
+
+        {caseStudy && (
+          <dl className="project-information" aria-label="Project information">
+            {caseStudy.role && (
+              <div><dt>Role</dt><dd>{caseStudy.role}</dd></div>
+            )}
+            <div><dt>Project Type</dt><dd>{project.category}</dd></div>
+            {caseStudy.scope?.length > 0 && (
+              <div><dt>Scope</dt><dd>{caseStudy.scope.slice(0, 4).join(" · ")}</dd></div>
+            )}
+          </dl>
+        )}
       </header>
 
       {/* 01 — PROJECT OVERVIEW */}

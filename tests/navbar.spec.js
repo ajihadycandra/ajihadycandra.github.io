@@ -7,27 +7,16 @@ test.describe("Navbar Functional Testing", () => {
   });
 
   test("navbar tampil dengan seluruh menu navigasi", async ({ page }) => {
-    const navigation = page.getByRole("navigation", {
-      name: "Primary navigation",
-    });
-
+    const navigation = page.getByRole("navigation", { name: "Primary navigation" });
     await expect(navigation).toBeVisible();
 
-    const menuNames = [
-      "Home",
-      "About",
-      "Experience",
-      "Skills",
-      "Projects",
-      "Contact",
-      "Download CV",
-    ];
-
-    for (const name of menuNames) {
-      await expect(
-        navigation.getByRole("link", { name })
-      ).toBeVisible();
+    for (const name of ["About", "Skills", "Work", "Contact"]) {
+      await expect(navigation.getByRole("link", { name })).toBeVisible();
     }
+
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: /Download CV/ })
+    ).toBeVisible();
   });
 
   test("menu aktif berubah ketika navigasi dipilih", async ({ page }) => {
@@ -124,64 +113,32 @@ test.describe("Mobile Navigation Testing", () => {
 
   test("hamburger menu dapat dibuka dan ditutup", async ({ page }) => {
     await page.goto("/");
+    const menuButton = page.getByRole("button", { name: /navigation menu$/ });
+    const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
 
-    const menuButton = page.locator(".menu-toggle");
-
-    const navigation = page.getByRole("navigation", {
-      name: "Primary navigation",
-    });
-
-    await expect(menuButton).toBeVisible();
-
-    await expect(menuButton).toHaveAttribute(
-      "aria-expanded",
-      "false"
-    );
-
+    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
     await menuButton.click();
-
-    await expect(menuButton).toHaveAttribute(
-      "aria-expanded",
-      "true"
-    );
-
-    await expect(menuButton).toHaveAttribute(
-      "aria-label",
-      "Close navigation menu"
-    );
-
+    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    await expect(menuButton).toHaveAccessibleName("Close navigation menu");
     await expect(navigation).toBeVisible();
 
     await page.keyboard.press("Escape");
-
-    await expect(menuButton).toHaveAttribute(
-      "aria-expanded",
-      "false"
-    );
-
-    await expect(menuButton).toHaveAttribute(
-      "aria-label",
-      "Open navigation menu"
-    );
+    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    await expect(menuButton).toHaveAccessibleName("Open navigation menu");
+    await expect(navigation).toBeHidden();
   });
 
   test("memilih menu menutup hamburger navigation", async ({ page }) => {
     await page.goto("/");
+    const menuButton = page.getByRole("button", { name: /navigation menu$/ });
+    await menuButton.click();
 
     await page
-      .getByRole("button", { name: "Open navigation menu" })
+      .getByRole("navigation", { name: "Mobile navigation" })
+      .getByRole("link", { name: "Work" })
       .click();
 
-    const navigation = page.getByRole("navigation", {
-      name: "Primary navigation",
-    });
-
-    await navigation.getByRole("link", { name: "Projects" }).click();
-
     await expect(page).toHaveURL(/#projects$/);
-
-    await expect(
-      page.locator(".menu-toggle")
-    ).toHaveAttribute("aria-expanded", "false");
+    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   });
 });

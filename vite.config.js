@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 function githubPagesFallback() {
@@ -38,5 +39,5 @@ function githubPagesFallback() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), githubPagesFallback()],
+  plugins: [react(), tailwindcss(), githubPagesFallback()],
 })

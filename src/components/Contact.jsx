@@ -1,43 +1,50 @@
-
-const linkedInUrl = "https://www.linkedin.com/in/ajihadycandra/";
+function ArrowUpRightIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </svg>
+  );
+}
 
 function Contact() {
   return (
-    <section className="contact-section" id="contact">
-      <p className="section-eyebrow">GET IN TOUCH</p>
+    <section className="py-14 sm:py-18 lg:py-22" id="contact">
+      <div className="rounded-2xl border border-contrast-line bg-contrast p-7 text-contrast-ink sm:p-10 lg:rounded-[24px] lg:p-14">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <p className="mb-4 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">
+              <span className="h-px w-6 bg-brand" aria-hidden="true" />
+              Get in Touch
+            </p>
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.35rem)] leading-[1.05] font-bold tracking-[-0.04em] text-contrast-ink">
+              Let’s work together.
+            </h2>
+            <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.7] text-contrast-muted sm:text-base">
+              Open to discussing opportunities and collaborations in
+              administrative operations, information systems, and UI/UX design.
+            </p>
+          </div>
 
-      <h2>Let's Connect</h2>
-
-      <p>
-        Interested in discussing a project, collaboration,
-        or professional opportunity? Feel free to get in touch.
-      </p>
-
-      <div className="contact-actions">
-        <a
-          href="mailto:ajihadycandra@gmail.com"
-          className="button-primary"
-        >
-          Contact Me
-        </a>
-
-        <a
-          href={linkedInUrl}
-          className="button-secondary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg
-            className="linkedin-icon"
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0Z" />
-          </svg>
-          LinkedIn Profile
-        </a>
+          <div className="flex md:col-span-5 md:justify-end">
+            <a
+              href="mailto:ajihadycandra@gmail.com"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:w-auto"
+            >
+              <span>ajihadycandra@gmail.com</span>
+              <ArrowUpRightIcon />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

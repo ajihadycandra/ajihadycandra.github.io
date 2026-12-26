@@ -6,9 +6,6 @@ function ScrollReveal() {
 
   useEffect(() => {
     const selectors = [
-      ".section-heading",
-      ".about-content",
-      ".experience-card",
       ".skill-card",
       ".project-card",
       ".contact-section",
@@ -53,6 +50,7 @@ function ScrollReveal() {
       { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
 
+    // Reveal visible content immediately after route and viewport changes.
     const revealVisibleElements = () => {
       elements.forEach((element) => {
         const bounds = element.getBoundingClientRect();

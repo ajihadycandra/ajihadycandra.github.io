@@ -21,6 +21,7 @@
   --color-contrast-ink: var(--contrast-ink);
   --color-contrast-muted: var(--contrast-muted);
   --color-contrast-line: var(--color-contrast-border);
+  --color-contrast-overlay: var(--contrast-overlay-surface);
   --font-sans: var(--font-family-body);
   --font-display: var(--font-family-display);
 }
@@ -70,6 +71,7 @@
     --contrast-ink: #f8fafc;
     --contrast-muted: #cbd5e1;
     --color-contrast-border: rgba(248, 250, 252, 0.14);
+    --contrast-overlay-surface: rgba(255, 255, 255, 0.1);
 
     /* Typography */
     --font-family-body: Inter, Arial, sans-serif;
@@ -160,6 +162,7 @@
     --contrast-ink: #f8fafc;
     --contrast-muted: #94a3b8;
     --color-contrast-border: #334155;
+    --contrast-overlay-surface: rgba(255, 255, 255, 0.1);
   }
 
   /* =========================
@@ -3022,11 +3025,6 @@
     background: var(--color-surface);
   }
 
-  .bento-card--profile {
-    grid-column: span 5;
-    grid-row: span 2;
-    min-height: 456px;
-  }
   .bento-card--operations {
     grid-column: span 4;
   }
@@ -3062,21 +3060,6 @@
     color: var(--color-muted);
     font-size: 14px;
     line-height: 1.7;
-  }
-
-  .bento-card--profile {
-    justify-content: flex-end;
-    background: linear-gradient(
-      150deg,
-      var(--color-surface) 50%,
-      var(--color-accent-soft) 50%
-    );
-  }
-
-  .bento-card--profile p:last-child {
-    max-width: 430px;
-    font-size: 17px;
-    color: var(--color-text);
   }
 
   .bento-card--focus ul {
@@ -3280,9 +3263,6 @@
     .hero-title {
       font-size: clamp(68px, 10vw, 110px);
     }
-    .bento-card--profile {
-      grid-column: span 6;
-    }
     .bento-card--operations,
     .bento-card--systems,
     .bento-card--design,
@@ -3414,17 +3394,12 @@
       grid-template-columns: 1fr;
     }
 
-    .bento-card--profile,
     .bento-card--operations,
     .bento-card--systems,
     .bento-card--design,
     .bento-card--focus {
       grid-column: 1;
       grid-row: auto;
-    }
-
-    .bento-card--profile {
-      min-height: 340px;
     }
 
     .project-card-link,

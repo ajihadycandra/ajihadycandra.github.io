@@ -74,8 +74,8 @@ const skillCategories = [
     items: ["Git", "GitHub", "VS Code", "Microsoft Excel"],
     layoutClass: "md:col-span-12 lg:col-span-3",
     surfaceClass: "border-contrast-line bg-contrast text-contrast-ink",
-    badgeClass: "border-contrast-line bg-white/10 text-contrast-muted",
-    tagClass: "border-contrast-line bg-white/10 text-contrast-ink",
+    badgeClass: "border-contrast-line bg-contrast-overlay text-contrast-muted",
+    tagClass: "border-contrast-line bg-contrast-overlay text-contrast-ink",
     isContrast: true,
   },
 ];
